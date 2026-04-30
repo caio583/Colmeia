@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Colmeia Burger</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-content">
+    <div class="logo-container">
+      <img src="logo.png" alt="Colmeia Burger" class="logo-img" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="logo-emoji" style="display: none;">🍔🐝</div>
+      <div class="logo-text">
+        Colmeia Burger
+        <small>painel administrativo</small>
+      </div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <button onclick="toggleFullscreen()" class="btn-fullscreen">⛶</button>
+      <button onclick="logout()" class="btn-sair">Sair</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="admin-stats">
+    <div class="stat-card">
+      <h3>📦 Total de Pedidos</h3>
+      <p id="total-pedidos">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>📋 Pedidos Hoje</h3>
+      <p id="total-pedidos-hoje">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>💰 Faturamento Hoje</h3>
+      <p id="faturamento-hoje">R$ 0,00</p>
+    </div>
+  </div>
+  <div class="admin-actions">
+    <button onclick="exportarRelatorio()" class="btn-export">📊 Exportar relatório</button>
+    <button onclick="carregarPedidos()" class="btn-export" style="background: #ff6b35;">🔄 Atualizar</button>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto 20px auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+    <h2>📋 Pedidos Recebidos</h2>
+    <div>
+      <span id="novosPedidosBadge" style="background: #f44336; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; display: none;">🔔 Novos</span>
+    </div>
+  </div>
+  <div id="pedidos" class="pedidos-lista"></div>
+</main>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

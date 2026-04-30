@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Colmeia Burger - Cardápio</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+if(!localStorage.getItem("logado")){
+  window.location.href = "login.html";
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo-container">
+      <img src="logo.png" alt="Colmeia Burger" class="logo-img" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="logo-emoji" style="display: none;"></div>
+      <div class="logo-text">
+        Colmeia Burger
+        <small>Hamburgueria Artesanal</small>
+      </div>
+    </div>
+    
+    <div class="header-info">
+      <span class="user-email" id="cliente"></span>
+      <button onclick="logout()" class="btn-sair">Sair</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-logo">
+    <img src="logo.png" alt="Colmeia Burger" class="hero-logo-img" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="hero-logo-emoji" style="display: none;"></div>
+    <div class="hero-logo-text">
+      Colmeia Burger
+    </div>
+  </div>
+  <div class="hero-email" id="heroEmail"></div>
+  <div class="info-badges">
+    <div class="badge">⭐ 4.8 (312 avaliações)</div>
+    <div class="badge">🚚 Entrega R$ 5,00</div>
+    <div class="badge">⏱️ 30-45 min</div>
+  </div>
+</div>
+
+<!-- Status da loja -->
+<div class="store-status">
+  <div class="status-card">
+    <div class="status-indicator" id="statusIndicator"></div>
+    <span class="status-text" id="statusText">Abrindo...</span>
+    <span class="status-hours">🕐 Qua-Seg: 18h às 23:30h</span>
+  </div>
+</div>
+
+<!-- Barra de busca -->
+<div class="search-box">
+  <input type="text" id="search-produto" placeholder="🔍 Buscar no cardápio... (Ctrl+K)">
+</div>
+
+<!-- Menu abas -->
+<div class="menu-tabs">
+  <button class="tab-btn active" data-categoria="todos">🍔 Todos</button>
+  <button class="tab-btn" data-categoria="Hamburgueres">🍔 Hambúrgueres</button>
+  <button class="tab-btn" data-categoria="bebida">🥤 Bebidas</button>
+  <button class="tab-btn" data-categoria="sobremesa">🍰 Sobremesas</button>
+  <button class="tab-btn" data-categoria="porções">🍟 Porções</button>
+  <button class="tab-btn" data-categoria="favoritos">⭐ Favoritos</button>
+</div>
+
+<div id="lista-produtos" class="products-grid"></div>
+
+<!-- Botão flutuante do carrinho -->
+<div class="carrinho-btn" onclick="abrirCarrinho()">
+  🛒 <span id="carrinho-count">0</span>
+</div>
+
+<!-- Carrinho lateral -->
+<div id="carrinho" class="carrinho">
+  <div class="carrinho-header">
+    <h2>🛒 Meu pedido</h2>
+    <button onclick="fecharCarrinho()" class="btn-fechar">✖</button>
+  </div>
+  <div id="itens" class="carrinho-itens"></div>
+  
+  <div class="carrinho-actions">
+    <button onclick="limparCarrinho()" class="btn-clear-cart">🗑️ Limpar carrinho</button>
+  </div>
+  
+  <div class="carrinho-cupom">
+    <input id="cupom" placeholder="Cupom de desconto" type="text">
+    <button onclick="aplicarCupom()">Aplicar</button>
+  </div>
+  
+  <div id="total" class="cart-footer"></div>
+  
+  <button onclick="finalizar()" class="btn-finalizar" id="btnFinalizar">✅ Finalizar pedido</button>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.getElementById("cliente").innerText = localStorage.getItem("logado") || "Cliente";
+document.getElementById("heroEmail").innerText = localStorage.getItem("logado") || "Cliente";
+</script>
+</body>
+</html>

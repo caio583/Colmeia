@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro - Colmeia Burger</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+<div class="login-box">
+  <div class="login-logo">
+    <img src="logo.png" alt="Colmeia Burger" class="login-logo-img" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <div class="login-logo-emoji" style="display: none; font-size: 3rem;">🍔🐝</div>
+    <h1>Colmeia Burger</h1>
+  </div>
+  <h2>Cadastro</h2>
+  <input id="novoEmail" type="email" placeholder="E-mail" autocomplete="email">
+  <input id="novaSenha" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="new-password">
+  <button onclick="cadastrar()" class="btn-principal" id="btnCadastrar">Cadastrar</button>
+  <a href="login.html" class="link">Já tenho conta</a>
+</div>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
